@@ -1,0 +1,50 @@
+version: '3.8'
+
+services:
+  node_0:
+    build: .
+    container_name: node_0
+    ports:
+      - "5005:5000"
+    volumes:
+      - shared-keys:/app/keys
+    command: ["python", "src/node.py", "0", "A"]
+
+  node_1:
+    build: .
+    container_name: node_1
+    ports:
+      - "5001:5001"
+    volumes:
+      - shared-keys:/app/keys
+    command: ["python", "src/node.py", "1", "A"]
+
+  node_2:
+    build: .
+    container_name: node_2
+    ports:
+      - "5002:5002"
+    volumes:
+      - shared-keys:/app/keys
+    command: ["python", "src/node.py", "2", "A"]
+
+  node_3:
+    build: .
+    container_name: node_3
+    ports:
+      - "5003:5003"
+    volumes:
+      - shared-keys:/app/keys
+    command: ["python", "src/node.py", "3", "A"]
+
+  adversary_node:
+    build: .
+    container_name: adversary_node
+    ports:
+      - "5004:5004"
+    volumes:
+      - shared-keys:/app/keys
+    command: ["python", "src/node.py", "4", "A"]
+
+volumes:
+  shared-keys:
